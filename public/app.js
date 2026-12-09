@@ -14,7 +14,7 @@ function setAuthMode(registering) {
   $("auth-title").textContent = registering ? "Create account" : "Sign in";
   $("auth-subtitle").textContent = registering ? "A few details and you're ready to go." : "Pick up where your conversations left off.";
   $("username-wrap").classList.toggle("hidden", !registering);
-  $("email-wrap").classList.add("hidden");
+  $("email-wrap").classList.toggle("hidden", !registering);
   $("email-label").classList.toggle("hidden", registering);
   $("identity").required = !registering;
   $("email").required = registering;
