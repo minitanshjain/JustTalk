@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#100c20">
+  <title>JustTalk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+  <section id="auth-screen" class="auth-screen">
+    <div class="auth-art"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="brand large"><span class="brand-mark">J</span><span>JustTalk</span></div><h1>Your people.<br><span>Your conversations.</span></h1><p>A calmer place to connect, share and talk.</p><div class="art-dots">✦　✧　✦</div></div>
+    <div class="auth-panel">
+      <div class="auth-box">
+        <div class="brand mobile-brand"><span class="brand-mark">J</span><span>JustTalk</span></div>
+        <div class="eyebrow">WELCOME TO JUSTTALK</div><h2 id="auth-title">Sign in</h2><p class="muted" id="auth-subtitle">Pick up where your conversations left off.</p>
+        <form id="auth-form">
+          <label id="username-wrap" class="hidden">Username<input id="username" autocomplete="username" minlength="3" maxlength="20" placeholder="yourname"></label>
+          <label id="email-label">Username or email<input id="identity" autocomplete="username" placeholder="you@example.com" required></label>
+          <label id="email-wrap" class="hidden">Email<input id="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+          <label>Password<input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required></label>
+          <button class="primary wide" id="auth-submit">Sign in <span>→</span></button>
+        </form>
+        <p class="switch-auth" id="switch-auth">New to JustTalk? <button type="button" class="text-button" id="switch-button">Create an account</button></p>
+        <p class="fine-print">By continuing, you agree to use JustTalk respectfully.</p>
+      </div>
+    </div>
+  </section>
+  <main id="app-screen" class="app-screen hidden">
+    <aside class="sidebar">
+      <div class="side-brand"><div class="brand"><span class="brand-mark">J</span><span>JustTalk</span></div><button class="icon-button" id="sidebar-menu" title="Menu">☰</button></div>
+      <div class="side-section"><div class="section-label">WORKSPACE</div><button class="nav-item active" data-view="messages"><span>▣</span> Messages</button><button class="nav-item" data-view="friends"><span>♧</span> Friends <span class="nav-count" id="friend-count"></span></button></div>
+      <div class="side-section conversations-section"><div class="section-heading"><span class="section-label">DIRECT MESSAGES</span><button class="tiny-button" id="new-dm" title="New message">＋</button></div><div id="conversation-list" class="conversation-list"><div class="empty-small">Your chats will show up here.</div></div></div>
+      <div class="profile-card"><div class="avatar" id="my-avatar">J</div><div class="profile-meta"><strong id="my-name">You</strong><small id="my-handle">@username</small></div><button class="icon-button" id="profile-settings" title="Profile settings">⚙</button></div>
+    </aside>
+    <section class="main-panel">
+      <header class="topbar"><div><div class="eyebrow" id="top-eyebrow">YOUR SPACE</div><h2 id="view-title">Messages</h2></div><div class="top-actions"><div class="connection" id="connection"><i></i> Connecting</div><button class="icon-button" id="logout" title="Sign out">↪</button></div></header>
+      <section id="welcome-view" class="welcome-view"><div class="welcome-icon">✦</div><div class="eyebrow">A LITTLE MORE CONNECTED</div><h1>Good conversations<br><span>start here.</span></h1><p>Choose a conversation or find someone new to talk to.</p><button class="primary" id="welcome-new">Start a conversation <span>→</span></button><div class="welcome-decoration">JUSTTALK · YOUR SPACE · YOUR PEOPLE</div></section>
+      <section id="chat-view" class="chat-view hidden"><div class="chat-header"><div class="avatar" id="chat-avatar">?</div><div class="chat-person"><strong id="chat-name">Conversation</strong><small id="chat-status">Direct message</small></div><div class="chat-header-actions"><button class="icon-button" title="Conversation info">ⓘ</button></div></div><div id="messages" class="messages"><div class="date-divider">TODAY</div></div><div id="typing-indicator" class="typing-indicator"></div><form id="message-form" class="composer"><button type="button" class="attach-button" title="Attachments coming soon" disabled>＋</button><input id="message-input" maxlength="4000" autocomplete="off" placeholder="Message..."><button class="send-button" type="submit" aria-label="Send message">↑</button></form></section>
+      <section id="friends-view" class="friends-view hidden"><div class="friends-toolbar"><div><h3>Your friends</h3><p class="muted">Find people and manage your connections.</p></div><button class="primary" id="find-people">Find people <span>＋</span></button></div><div id="friends-list" class="people-list"></div><h3 class="subheading">Incoming requests</h3><div id="requests-list" class="people-list"></div></section>
+    </section>
+    <aside class="details-panel" id="details-panel"><div class="details-top"><span class="section-label">YOUR SPACE</span><button class="icon-button" id="close-details">×</button></div><div class="details-hero"><div class="details-avatar" id="details-avatar">J</div><h3 id="details-name">Welcome!</h3><p id="details-handle">@justtalk</p><span class="status-pill"><i></i> Here to connect</span></div><div class="details-card"><div class="section-label">QUICK TIP</div><p>Search for a username to find people and start a private conversation.</p></div><div class="details-footer">JUSTTALK <span>v1.0</span></div></aside>
+  </main>
+  <dialog id="people-dialog"><form method="dialog" class="dialog-head"><div><div class="eyebrow">DISCOVER</div><h2>Find your people</h2></div><button class="icon-button">×</button></form><input id="people-search" class="search-input" placeholder="Search usernames or names..."><div id="search-results" class="people-list dialog-results"></div></dialog>
+  <dialog id="profile-dialog"><form method="dialog" class="dialog-head"><div><div class="eyebrow">YOUR ACCOUNT</div><h2>Edit profile</h2></div><button class="icon-button">×</button></form><form id="profile-form"><label>Display name<input id="display-name" maxlength="32"></label><label>About you<textarea id="bio" maxlength="160" rows="3"></textarea></label><button class="primary wide">Save profile</button></form></dialog>
+  <script src="/socket.io/socket.io.js"></script><script src="/app.js"></script>
+</body>
+</html>
